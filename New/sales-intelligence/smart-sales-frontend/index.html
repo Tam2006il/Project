@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Sales — Retail Intelligence Platform</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233ecf8e'/><text x='7' y='23' font-size='18'>📊</text></svg>"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="brand-dot"><span>📊</span></div>
+    Smart<em>Sales</em>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="login.html">Login</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="login.html" class="btn btn-outline">Login</a>
+    <a href="login.html" class="btn btn-primary">Get Started →</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+
+    <div class="hero-chip">
+      <div class="chip-pulse"></div>
+      ML-Powered Retail Intelligence
+    </div>
+
+    <h1 class="hero-title">
+      Turn Your Sales Data Into<br/>
+      <span class="green">Smart Decisions</span>
+    </h1>
+
+    <p class="hero-desc">
+      Upload your Excel sales data — our ML system analyses trends,
+      forecasts tomorrow's revenue, alerts on low stock, and sends
+      a full report directly to your <strong>WhatsApp</strong>.
+    </p>
+
+    <div class="hero-cta">
+      <a href="upload.html" class="btn btn-primary btn-lg">📂 Upload Sales File</a>
+      <a href="login.html"  class="btn btn-outline btn-lg">🔐 Login</a>
+    </div>
+
+    <!-- Flow strip -->
+    <div class="flow-strip">
+      <div class="flow-label">System Workflow</div>
+      <div class="flow-steps">
+        <div class="flow-step"><span class="icon">🔐</span> Login</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="icon">📂</span> Upload Excel</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="icon">🤖</span> ML Analysis</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="icon">💬</span> NLP Message</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="icon">📲</span> WhatsApp</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FEATURES ═══════════════════════════ -->
+<section class="section features-bg" id="features">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-label">Platform Features</div>
+      <h2 class="section-title">Four intelligent modules<br/>working together</h2>
+      <p class="section-sub">Your ML model powers all four modules — from upload to WhatsApp.</p>
+    </div>
+
+    <div class="cards-grid">
+
+      <div class="feat-card reveal delay-1">
+        <div class="feat-icon ic-green">📂</div>
+        <div class="feat-title">Sales Data Upload</div>
+        <p class="feat-desc">Upload your Excel file with three sheets — sales, stock, and product. The system reads all columns automatically.</p>
+        <div class="tags">
+          <span class="tag">sales</span><span class="tag">stock</span><span class="tag">product</span>
+          <span class="tag">.xlsx</span><span class="tag">.xls</span>
+        </div>
+      </div>
+
+      <div class="feat-card reveal delay-2">
+        <div class="feat-icon ic-blue">🤖</div>
+        <div class="feat-title">ML Sales Analysis</div>
+        <p class="feat-desc">RandomForest + GradientBoosting models analyse today's sales factors, predict tomorrow's revenue with confidence bands, and rank trending products.</p>
+        <div class="tags">
+          <span class="tag">RandomForest</span><span class="tag">GradientBoosting</span><span class="tag">Forecast</span>
+        </div>
+      </div>
+
+      <div class="feat-card reveal delay-3">
+        <div class="feat-icon ic-orange">📦</div>
+        <div class="feat-title">Stock Recommendations</div>
+        <p class="feat-desc">The ML engine calculates safety stock, reorder points, and recommended order quantities for every product — factoring in season and weather.</p>
+        <div class="tags">
+          <span class="tag">Critical 🔴</span><span class="tag">Warning 🟡</span><span class="tag">Safe 🟢</span>
+        </div>
+      </div>
+
+      <div class="feat-card reveal delay-4">
+        <div class="feat-icon ic-purple">📲</div>
+        <div class="feat-title">WhatsApp Notification</div>
+        <p class="feat-desc">After ML analysis, all insights are converted into a clear natural language message and sent to the retailer's WhatsApp via the Meta Cloud API.</p>
+        <div class="tags">
+          <span class="tag">NLP Message</span><span class="tag">WhatsApp API</span><span class="tag">Instant</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ HOW IT WORKS ═══════════════════════════ -->
+<section class="section" id="how">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-label">Simple Process</div>
+      <h2 class="section-title">From upload to WhatsApp<br/>in four steps</h2>
+    </div>
+
+    <div class="steps-grid">
+
+      <div class="step-card reveal delay-1">
+        <div class="step-num">01</div>
+        <div class="step-icon">👤</div>
+        <div class="step-title">Login</div>
+        <p class="step-desc">Sign in to your retailer account to access the upload interface.</p>
+      </div>
+
+      <div class="step-card reveal delay-2">
+        <div class="step-num">02</div>
+        <div class="step-icon">📂</div>
+        <div class="step-title">Upload Excel File</div>
+        <p class="step-desc">Drag and drop your Excel file with sales, stock, and product sheets.</p>
+      </div>
+
+      <div class="step-card reveal delay-3">
+        <div class="step-num">03</div>
+        <div class="step-icon">🤖</div>
+        <div class="step-title">ML Analysis Runs</div>
+        <p class="step-desc">The ML model predicts demand, identifies trends and stock alerts.</p>
+      </div>
+
+      <div class="step-card reveal delay-4">
+        <div class="step-num">04</div>
+        <div class="step-icon">📲</div>
+        <div class="step-title">WhatsApp Report</div>
+        <p class="step-desc">A full natural language insight report is sent to your WhatsApp.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CTA ═══════════════════════════ -->
+<section style="padding: 60px 2rem; background: var(--surface); border-top: 1px solid var(--border); text-align: center;">
+  <h2 style="font-size: clamp(1.6rem,4vw,2.2rem); font-weight:800; letter-spacing:-0.03em; margin-bottom:1rem;">
+    Ready to analyse your sales data?
+  </h2>
+  <p style="color:var(--text-2); margin-bottom:2rem; font-size:0.95rem;">Login and upload your Excel file to get started instantly.</p>
+  <a href="login.html" class="btn btn-primary btn-lg">Get Started →</a>
+</section>
+
+<footer class="footer">
+  <p>© 2025 <strong>Smart Sales</strong> Intelligence Platform &nbsp;·&nbsp; Final Year Project</p>
+</footer>
+
+<script src="js/validation.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

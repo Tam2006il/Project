@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload — Smart Sales</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233ecf8e'/><text x='7' y='23' font-size='18'>📊</text></svg>"/>
+</head>
+<body data-page="upload">
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="brand-dot"><span>📊</span></div>
+    Smart<em>Sales</em>
+  </div>
+  <div class="nav-right">
+    <span style="font-size:0.82rem; color:var(--text-2); margin-right:0.25rem;">
+      👋 <strong data-user-name>Retailer</strong>
+    </span>
+    <button class="btn btn-danger" data-logout>Logout</button>
+  </div>
+</nav>
+
+<!-- ══════════ UPLOAD PAGE ══════════ -->
+<main class="upload-page">
+
+  <div class="upload-wrap">
+
+    <div class="page-header">
+      <h1 class="page-title">Upload Sales Data</h1>
+      <p class="page-sub">Upload your 3-sheet Excel file. The ML model will analyse everything automatically.</p>
+    </div>
+
+    <!-- Welcome banner -->
+    <div class="welcome-banner">
+      <div class="wb-icon">📊</div>
+      <div>
+        <div class="wb-title">Hello, <span data-user-name>Retailer</span>!</div>
+        <div class="wb-sub">Upload your sales data below to get ML insights and a WhatsApp report.</div>
+      </div>
+    </div>
+
+    <!-- Error alert -->
+    <div class="alert alert-error" id="uploadError"></div>
+
+    <!-- ══════════ UPLOAD AREA (hidden after upload) ══════════ -->
+    <div id="uploadArea">
+
+      <!-- Drop zone -->
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="fileInput" accept=".xlsx,.xls"/>
+        <div class="drop-icon">📊</div>
+        <div class="drop-title">Drag &amp; Drop your Excel file here</div>
+        <p class="drop-sub">or <span class="drop-link" id="browseLink">click to browse</span></p>
+        <div class="format-badges">
+          <span class="fmt-badge">.xlsx</span>
+          <span class="fmt-badge">.xls</span>
+        </div>
+      </div>
+
+      <!-- File preview -->
+      <div class="file-preview" id="filePreview">
+        <div class="fp-icon">📄</div>
+        <div>
+          <div class="fp-name" id="fpName">—</div>
+          <div class="fp-size" id="fpSize">—</div>
+        </div>
+        <button class="fp-remove" id="fpRemove" title="Remove">✕</button>
+      </div>
+
+      <!-- Column guide -->
+      <div class="col-guide">
+        <div class="cg-label">Required Excel Sheet Columns</div>
+        <div class="cg-tabs">
+          <button class="cg-tab active" data-sheet="sales">Sheet 1: sales</button>
+          <button class="cg-tab" data-sheet="stock">Sheet 2: stock</button>
+          <button class="cg-tab" data-sheet="product">Sheet 3: product</button>
+        </div>
+        <div class="cg-cols" id="cgCols"></div>
+      </div>
+
+      <!-- Upload button -->
+      <button class="btn btn-primary btn-upload" id="uploadBtn" disabled>
+        📤 Upload &amp; Run ML Analysis
+      </button>
+
+      <!-- Progress -->
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-row">
+          <span>Processing file...</span>
+          <span id="progressPct">0%</span>
+        </div>
+      </div>
+
+    </div>
+    <!-- /uploadArea -->
+
+
+    <!-- ══════════ SUCCESS / RESULTS PANEL ══════════ -->
+    <div class="success-panel" id="successPanel">
+
+      <!-- Header -->
+      <div class="success-header">
+        <div class="success-icon-wrap">✅</div>
+        <div>
+          <div class="success-title">Analysis Complete!</div>
+          <div class="success-sub">ML model ran successfully. WhatsApp notification sent to retailer.</div>
+        </div>
+      </div>
+
+      <!-- Summary stats -->
+      <div class="summary-grid">
+        <div class="sum-card">
+          <div class="sum-label">Today's Revenue</div>
+          <div class="sum-value green" id="sumRevenue">—</div>
+        </div>
+        <div class="sum-card">
+          <div class="sum-label">Units Sold</div>
+          <div class="sum-value blue" id="sumUnits">—</div>
+        </div>
+        <div class="sum-card">
+          <div class="sum-label">Sales Direction</div>
+          <div class="sum-value" id="sumDir">—</div>
+        </div>
+        <div class="sum-card">
+          <div class="sum-label">Tomorrow's Forecast</div>
+          <div class="sum-value yellow" id="sumForecast">—</div>
+        </div>
+        <div class="sum-card">
+          <div class="sum-label">🔴 Critical Stock</div>
+          <div class="sum-value red" id="sumCritical">—</div>
+          <div class="sum-sub">Products needing urgent restock</div>
+        </div>
+        <div class="sum-card">
+          <div class="sum-label">🟡 Stock Warnings</div>
+          <div class="sum-value yellow" id="sumWarning">—</div>
+          <div class="sum-sub">Restock soon</div>
+        </div>
+      </div>
+
+      <!-- Top sellers -->
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem; margin-bottom:1.25rem;">
+        <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-3); font-weight:600; margin-bottom:0.4rem;">🔥 Today's Top Sellers</div>
+        <div style="font-size:0.9rem; font-weight:600; color:var(--text-1);" id="sumTopProducts">—</div>
+      </div>
+
+      <!-- Stock Table -->
+      <div class="stock-table-wrap">
+        <div class="stw-header">📦 Stock Recommendations</div>
+        <table class="stock-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Stock</th>
+              <th>Days Left</th>
+              <th>Order Qty</th>
+              <th>Risk</th>
+            </tr>
+          </thead>
+          <tbody id="stockTbody">
+            <tr><td colspan="5" style="text-align:center; color:var(--text-3);">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Trends -->
+      <div class="trends-wrap">
+        <div class="tw-title">📈 Product Trend Summary</div>
+        <div id="trendList"></div>
+      </div>
+
+      <!-- WhatsApp Simulation -->
+      <div id="waSection" style="display:none;">
+        <div class="wa-sim">
+          <div class="wa-bar">
+            <div class="wa-avatar-wrap">📊</div>
+            <div>
+              <div class="wa-name">Smart Sales Bot</div>
+              <div class="wa-status">Business Account</div>
+            </div>
+          </div>
+
+          <div class="wa-body">
+            <div class="wa-typing" id="waTyping">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <span style="font-size:0.78rem;">Sending WhatsApp notification...</span>
+            </div>
+            <div class="wa-message" id="waMessage">
+              <div class="wa-ts" id="waTs"></div>
+            </div>
+          </div>
+
+          <div class="wa-input-row">
+            <div class="wa-input-mock"></div>
+            <div class="wa-send">➤</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="action-row">
+        <button onclick="location.reload()" class="btn btn-outline">📂 Upload Another File</button>
+        <button data-logout class="btn btn-danger">🚪 Logout</button>
+      </div>
+
+    </div>
+    <!-- /successPanel -->
+
+  </div>
+</main>
+
+<footer class="footer">
+  <p>© 2025 <strong>Smart Sales</strong> Intelligence Platform</p>
+</footer>
+
+<script src="js/validation.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/upload.js"></script>
+</body>
+</html>
